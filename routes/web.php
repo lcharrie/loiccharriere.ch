@@ -1,21 +1,11 @@
 <?php
 
+use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SiteController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
-Route::get('/', function() {
-    return redirect()->route('resume');
-})->name('welcome');
-Route::get('/resume/', [SiteController::class, 'resume'])->name('resume');
-Route::get('/resume/{version}', [SiteController::class, 'pdf']);
+Route::redirect('/', '/resume', 301)->name('home');
+Route::get('/resume', [ResumeController::class, 'show'])->name('resume');
+Route::get('/resume/{version}', [ResumeController::class, 'pdf'])->name('resume.pdf');
