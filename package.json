@@ -1,29 +1,20 @@
 {
+    "$schema": "https://www.schemastore.org/package.json",
     "private": true,
+    "type": "module",
     "scripts": {
-        "dev": "npm run development",
-        "development": "mix",
-        "watch": "mix watch",
-        "watch-poll": "mix watch -- --watch-options-poll=1000",
-        "hot": "mix watch --hot",
-        "prod": "npm run production",
-        "production": "mix --production"
+        "build": "vite build",
+        "dev": "vite"
     },
     "devDependencies": {
-        "axios": "^0.21.4",
-        "browser-sync": "^2.27.7",
-        "browser-sync-webpack-plugin": "^2.3.0",
-        "foundation-sites": "^6.7.4",
-        "jquery": "^3.6.0",
-        "jquery.terminal": "^2.31.1",
-        "laravel-mix": "^6.0.42",
-        "lodash": "^4.17.19",
-        "normalize.css": "^8.0.1",
-        "postcss": "^8.4.6",
-        "resolve-url-loader": "^4.0.0",
-        "sass": "^1.49.7",
-        "sass-loader": "^12.6.0",
-        "what-input": "^5.2.10"
+        "@fontsource/ubuntu-mono": "^5.3.0",
+        "concurrently": "^10.0.3",
+        "jquery": "^3.8.0",
+        "jquery.terminal": "^2.48.1",
+        "laravel-vite-plugin": "^3.1",
+        "vite": "^8.0.0"
     },
-    "dependencies": {}
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    }
 }

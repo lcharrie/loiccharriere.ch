@@ -1,0 +1,28 @@
+# rsync filter rules selecting the files shipped to production (first matching rule wins).
+
+# Server-managed or local-only files (dotfiles include .env, .user.ini and .infomaniak-maintenance.html)
+- /.*
+- /storage/
+- /public/hot
+- /release/
+- /release.tar.gz
+
+# Package discovery caches are built without dev packages; other caches are generated on the server
++ /bootstrap/cache/packages.php
++ /bootstrap/cache/services.php
+- /bootstrap/cache/*.php
+
+# Development-only files
+- /node_modules/
+- /tests/
+- /resources/css/
+- /resources/js/
+- /AGENTS.md
+- /CLAUDE.md
+- /README.md
+- /boost.json
+- /package.json
+- /package-lock.json
+- /phpunit.xml
+- /lighthouserc.json
+- /vite.config.js

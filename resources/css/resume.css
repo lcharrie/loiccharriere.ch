@@ -1,0 +1,276 @@
+@import 'jquery.terminal/css/jquery.terminal.min.css';
+@import '@fontsource/ubuntu-mono/400.css';
+@import '@fontsource/ubuntu-mono/700.css';
+
+:root {
+    --ubuntu-red: #de382b;
+    --ubuntu-green: #39b54a;
+    --ubuntu-yellow: #ffc709;
+    --ubuntu-blue: #006fb8;
+    --ubuntu-magenta: #762671;
+    --ubuntu-cyan: #00cdcd;
+    --ubuntu-black: #010101;
+    --ubuntu-white: #cccccc;
+    --ubuntu-bright-magenta: #ff00ff;
+
+    --gutter: 2px;
+
+    /* jquery.terminal variables */
+    --size: 1;
+    --color: var(--ubuntu-white);
+    --background: var(--ubuntu-black);
+    --link-color: var(--ubuntu-cyan);
+    --font: 'Ubuntu Mono', monospace;
+    --error-color: var(--ubuntu-red);
+}
+
+@media (min-width: 640px) {
+    :root {
+        --size: 1.25;
+        --gutter: 30px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--ubuntu-black);
+    color: var(--ubuntu-white);
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    line-height: 1;
+    appearance: none;
+}
+
+.container {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: calc(var(--gutter) / 2);
+}
+
+/* Layout of the HTML templates echoed by the terminal */
+.grid {
+    display: flex;
+    flex-flow: row wrap;
+}
+
+.grid > .cell {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.grid.grid-padded > .cell {
+    padding-inline: calc(var(--gutter) / 2);
+}
+
+.grid > .cell.sm-5 {
+    width: calc(100% * 5 / 12);
+}
+
+@media (min-width: 640px) {
+    .grid > .cell.md-2 {
+        width: calc(100% * 2 / 12);
+    }
+
+    .grid > .cell.md-3 {
+        width: calc(100% * 3 / 12);
+    }
+
+    .grid > .cell.md-4 {
+        width: calc(100% * 4 / 12);
+    }
+}
+
+/* Terminal */
+.terminal {
+    text-shadow: none;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+}
+
+.terminal a {
+    color: var(--link-color);
+}
+
+.terminal a:hover {
+    color: var(--ubuntu-black);
+    background-color: var(--ubuntu-cyan);
+}
+
+.terminal a.simple {
+    color: var(--ubuntu-white);
+}
+
+.terminal a.simple:hover {
+    color: inherit;
+    background-color: inherit;
+}
+
+.section-header {
+    text-transform: uppercase;
+    color: var(--ubuntu-yellow);
+}
+
+.strong {
+    text-transform: uppercase;
+    color: var(--ubuntu-bright-magenta);
+}
+
+.terminal .btn-cmd {
+    color: var(--ubuntu-white);
+    cursor: pointer;
+}
+
+.terminal .btn-cmd:hover {
+    color: var(--ubuntu-black);
+    background-color: var(--ubuntu-white);
+}
+
+.terminal .error,
+.error {
+    color: var(--ubuntu-red);
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible,
+.terminal a:focus-visible,
+.terminal .btn-cmd:focus-visible {
+    outline: 2px solid var(--ubuntu-yellow);
+    outline-offset: 1px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0.5em 1em;
+    background: var(--ubuntu-yellow);
+    color: var(--ubuntu-black);
+    font-weight: 700;
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.resume-document:focus {
+    outline: none;
+}
+
+.terminal .terminal-output :not(.raw) > div,
+.terminal .cmd div {
+    line-height: normal !important;
+}
+
+/* Fallback content (readable resume without JavaScript, error pages) */
+.resume-document,
+.error-page {
+    font-size: calc(var(--size) * 0.75rem + 0.0625rem);
+    padding-block: 1rem;
+}
+
+.resume-document a,
+.error-page a {
+    color: var(--ubuntu-cyan);
+}
+
+.resume-document a.simple {
+    color: var(--ubuntu-white);
+}
+
+.resume-document h1,
+.resume-document h2 {
+    font-size: inherit;
+    text-transform: uppercase;
+    color: var(--ubuntu-yellow);
+    margin-block: 1.5em 0.5em;
+}
+
+.resume-document h3 {
+    font-size: inherit;
+    text-transform: uppercase;
+    color: var(--ubuntu-bright-magenta);
+    margin-block: 1em 0;
+}
+
+.resume-document p,
+.resume-document ul,
+.resume-document address {
+    margin-block: 0.25em;
+    font-style: normal;
+}
+
+.resume-document ul {
+    padding-inline-start: 0;
+    list-style: none;
+}
+
+.resume-document li::before {
+    content: '[x] ';
+}
+
+/* With JavaScript the terminal shows the resume: keep the document for search engines and screen readers only. */
+.js .resume-document {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Reveal the text version when reached through the skip link. */
+.js .resume-document:target {
+    position: static;
+    width: auto;
+    height: auto;
+    padding-block: 1rem;
+    margin-inline: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.error-page .prompt {
+    color: var(--ubuntu-green);
+    font-weight: 700;
+}
