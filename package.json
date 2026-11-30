@@ -9,7 +9,7 @@
     "devDependencies": {
         "@fontsource/ubuntu-mono": "^5.3.0",
         "concurrently": "^10.0.3",
-        "jquery": "^3.8.0",
+        "jquery": "^4.1.0",
         "jquery.terminal": "^2.48.1",
         "laravel-vite-plugin": "^3.1",
         "vite": "^8.0.0"
