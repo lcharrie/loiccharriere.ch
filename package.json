@@ -10,8 +10,8 @@
         "production": "mix --production"
     },
     "devDependencies": {
-        "axios": "^0.21.4",
-        "browser-sync": "^2.27.7",
+        "axios": "^1.21.1",
+        "browser-sync": "^3.0.4",
         "browser-sync-webpack-plugin": "^2.3.0",
         "foundation-sites": "^6.7.4",
         "jquery": "^3.6.0",
