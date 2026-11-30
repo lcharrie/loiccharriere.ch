@@ -19,8 +19,8 @@
         "laravel-mix": "^6.0.42",
         "lodash": "^4.17.19",
         "normalize.css": "^8.0.1",
-        "postcss": "^8.4.6",
-        "resolve-url-loader": "^4.0.0",
+        "postcss": "^8.5.34",
+        "resolve-url-loader": "^5.0.0",
         "sass": "^1.49.7",
         "sass-loader": "^12.6.0",
         "what-input": "^5.2.10"
