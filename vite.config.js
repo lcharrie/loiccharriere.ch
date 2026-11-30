@@ -8,6 +8,10 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    resolve: {
+        // Bundle a single jQuery: jquery.terminal ships its own copy otherwise.
+        dedupe: ['jquery'],
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
