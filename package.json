@@ -7,14 +7,14 @@
         "dev": "vite"
     },
     "devDependencies": {
-        "@fontsource/ubuntu-mono": "^5.3.0",
-        "concurrently": "^10.0.3",
+        "@fontsource/ubuntu-mono": "^5.3.1",
+        "concurrently": "^10.1.0",
         "jquery": "^4.1.0",
-        "jquery.terminal": "^2.48.1",
-        "laravel-vite-plugin": "^3.1",
-        "vite": "^8.0.0"
+        "jquery.terminal": "^2.48.2",
+        "laravel-vite-plugin": "^3.2",
+        "vite": "^8.4.6"
     },
     "optionalDependencies": {
-        "@laravel/multiplex": "^0.4.1"
+        "@laravel/multiplex": "^0.4.6"
     }
 }
